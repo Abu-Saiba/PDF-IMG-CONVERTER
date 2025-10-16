@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image Converter</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    </head>
+    <body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-pdf"></i> PDF to Image Converter</h1>
+            <p class="subtitle">Transform your PDFs into image-based PDFs with customizable layouts. Perfect for archiving, presentations, and more.</p>
+        </header>
+
+        <div class="main-content">
+            <div>
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-cloud-upload-alt"></i> Upload Your PDF</h2>
+                    
+                    <div class="form-group">
+                        <div class="file-upload" id="dropArea">
+                            <i class="fas fa-file-pdf"></i>
+                            <p class="file-upload-text">Drag & drop your PDF here or click to browse</p>
+                            <span class="file-upload-btn">Choose PDF File</span>
+                            <input type="file" id="pdfFile" accept=".pdf">
+                        </div>
+                        <div class="selected-file" id="selectedFile" style="display: none;">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No file selected</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imagesPerPage">Images per Page: <span id="perPageValue">4</span></label>
+                        <div class="range-container">
+                            <input type="range" id="imagesPerPage" min="1" max="10" value="4">
+                            <span class="range-value" id="perPageValue">4</span>
+                        </div>
+                        <div class="grid-preview">
+                            <div class="grid-item">1</div>
+                            <div class="grid-item">2</div>
+                            <div class="grid-item">3</div>
+                            <div class="grid-item">4</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imageQuality">Image Quality</label>
+                        <select id="imageQuality">
+                            <option value="0.8">High (Best Quality)</option>
+                            <option value="0.6" selected>Medium (Recommended)</option>
+                            <option value="0.4">Low (Smaller File)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="convertBtn" class="btn">
+                        <i class="fas fa-cogs"></i> Convert to Image PDF
+                    </button>
+                    
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-header">
+                            <span>Processing your PDF...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-container" id="previewContainer">
+                        <h3 class="preview-title"><i class="fas fa-image"></i> Conversion Preview</h3>
+                        <img id="previewImage" class="preview-image" src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500&q=80" alt="Preview">
+                        <button id="downloadBtn" class="btn btn-success">
+                            <i class="fas fa-download"></i> Download Converted PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="how-it-works">
+                <h2 class="card-title"><i class="fas fa-lightbulb"></i> How It Works</h2>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title"><i class="fas fa-upload"></i> Upload PDF</h3>
+                        <p class="step-desc">Select a PDF file from your device. The file is processed locally in your browser for maximum privacy.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title"><i class="fas fa-sliders-h"></i> Adjust Settings</h3>
+                        <p class="step-desc">Choose how many images per page and select the quality level that fits your needs. See a live preview of the layout.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title"><i class="fas fa-cogs"></i> Convert</h3>
+                        <p class="step-desc">Click "Convert" to transform your PDF into an image-based PDF. Watch the progress in real-time.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title"><i class="fas fa-download"></i> Download</h3>
+                        <p class="step-desc">Download your new image-based PDF. All processing happens in your browser for maximum security.</p>
+                    </div>
+                </div>
+                
+                <div class="notes">
+                    <h3><i class="fas fa-exclamation-circle"></i> Important Notes</h3>
+                    <ul>
+                        <li>Large PDFs (50+ pages) may take longer to process</li>
+                        <li>For best results, use PDFs under 50 pages</li>
+                        <li>Images will maintain their original aspect ratio</li>
+                        <li>All processing happens locally - your files never leave your computer</li>
+                        <li>This tool works best with modern browsers (Chrome, Firefox, Edge)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PDF to Image Converter | All processing happens in your browser - your files never leave your device</p>
+            
+        </footer>
+    </div>
